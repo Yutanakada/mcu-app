@@ -1,0 +1,480 @@
+@charset "UTF-8";
+
+/* 基本設定 */
+body {
+    font-family: "Hiragino Kaku Pro", "Meiryo", sans-serif;
+    font-size: 15px;
+}
+
+a {
+    text-decoration: none;
+    color: #333;
+}
+
+li {
+    list-style: none;
+}
+
+/* 共通レイアウト */
+.w_inner {
+    width: auto;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ヘッダー（タイトル帯） */
+.midashi {
+    width: auto;
+    text-align: center;
+    font-size: 40px;
+    margin-bottom: 5px;
+    background-color: rgb(224, 38, 35);
+    color: white;
+}
+
+/* ナビゲーション */
+.header ul {
+    display: flex;
+    justify-content: space-evenly;
+    padding: 0;
+    margin: 0;
+}
+
+.header ul li {
+    flex: 1;
+    position: relative;
+    text-align: center;
+}
+
+.header ul li::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: #bbb;
+}
+
+.header ul li:first-child::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: #bbb;
+}
+
+.header ul li a {
+    display: block;
+    padding: 12px 0;
+    transition: 0.3s;
+}
+
+.header ul li a:hover {
+    transform: translateY(-2px);
+}
+
+.header-link {
+    display: block;
+    padding: 12px 16px;
+    color: inherit;
+}
+
+.header-link:hover {
+    background-color: #eee;
+}
+
+/* 画像 */
+.header_img {
+    text-align: center;
+}
+
+.header_img img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* コンテンツブロック */
+.container_block h1 {
+    text-align: center;
+    font-weight: bold;
+    font-size: 24px;
+    margin: 24px 0 20px;
+}
+
+.container_block .blocks {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.container_block .block {
+    width: 32%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.container_block .block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.container_block .block .ttl {
+    font-weight: bold;
+    font-size: 18px;
+    margin-bottom: 15px;
+}
+
+.container_block .block .explain {
+    flex-grow: 1;
+    margin-bottom: 20px;
+
+    /* 3行制限（修正済み） */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.container_block .block a {
+    background: rgb(224, 38, 35);
+    color: #fff;
+    padding: 15px 20px 12px;
+}
+
+/* ワイドブロック */
+.container_block .wide {
+    margin: 30px auto;
+    width: 100%;
+}
+
+/* ホームボタン */
+.tohome {
+    text-align: center;
+    background: rgb(224, 38, 35);
+    font-size: 12px;
+    padding: 15px;
+    width: 200px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    margin: 40px auto 10px;
+}
+
+.tohome a {
+    display: block;
+    color: #fff;
+}
+
+/* フッター */
+.footer {
+    margin-top: 40px;
+}
+
+.pp-link {
+    text-align: right;
+}
+
+.copy {
+    text-align: center;
+    background: rgb(224, 38, 35);
+    color: #fff;
+    font-size: 12px;
+    padding: 7px 0 3px;
+}
+
+/* スマホ対応 */
+@media (max-width: 400px) {
+    .container_block .blocks {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .container_block .block {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+}
+
+.form-block {
+    width: 100%;
+    margin: 30px auto;
+    padding: 20px;
+    box-sizing: border-box;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,.1);
+    border-radius: 10px;
+}
+
+.form-block input,
+.form-block select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.form-block button {
+    width: 100%;
+
+    border: none;
+
+    background: rgb(224,38,35);
+    color: white;
+
+    padding: 15px;
+
+    cursor: pointer;
+}
+
+.form-block button:hover {
+    opacity: 0.9;
+}
+
+/* character status */
+
+.alive {
+    background: white;
+    color: black;
+}
+
+.dead {
+    background: #444;
+    color: white;
+}
+
+.unknown {
+    background: #ffd6d6;
+    color: black;
+}
+
+/* works.html */
+
+.work-form{
+    display:flex;
+    gap:20px;
+    margin-bottom:40px;
+}
+
+.work-form input,
+.work-form select,
+.work-form button{
+    flex:1;
+    padding:15px;
+    border-radius:10px;
+    border:1px solid #ddd;
+    box-sizing:border-box;
+}
+
+.work-form button{
+    background:rgb(224,38,35);
+    color:#fff;
+    border:none;
+    cursor:pointer;
+}
+
+.work-form button:hover{
+    opacity:0.9;
+}
+
+/* 作品一覧 */
+
+.works-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+/* home.htmlのblockを継承 */
+
+.work-card{
+    width:auto !important;
+    text-align:center;
+    color:inherit;
+}
+
+.work-card .year{
+    font-size:14px;
+    color:#666;
+    margin-top:10px;
+}
+
+/* スマホ */
+
+@media (max-width: 700px){
+
+    .work-form{
+        flex-direction:column;
+    }
+
+    .works-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+.header-link.active {
+    background-color: rgb(224, 38, 35);
+    color: white;
+
+    margin: 4px;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+    transition: 0.3s;
+}
+
+.dead-card {
+    background-color: #444;
+    color: white;
+}
+
+.dead-card .ttl {
+    color: white;
+}
+
+.unknown-card {
+    background-color: #ffdddd;
+}
+
+.alive-card {
+    background-color: white;
+    color: black;
+}
+
+.character-form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.character-form input,
+.character-form select,
+.character-form textarea{
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 15px;
+}
+
+.character-form textarea{
+    min-height: 120px;
+    resize: vertical;
+}
+
+.checkbox-area{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.checkbox-area label{
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+#selectedWorksContainer{
+    overflow: hidden;
+    transition: 0.3s; /*トランジションの時間指定*/
+}
+
+#selectedWorks{
+    width: 100%;
+    margin-top: 20px
+}
+
+.selected-work-card{
+    width: 100%;
+    box-sizing: border-box;
+    animation: fadeInCard 0.3s ease; /*空白からカードが300msで登場するアニメーション追加*/
+}
+
+.selected-work-card.block{
+    width: 100%;
+}
+
+@keyframes fadeInCard{
+
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translatey(0);
+    }
+}
+
+.category-tab.active{
+    background-color: rgb(224, 38, 35);
+    color: white;
+    border-radius: 10px;
+}
+
+.add-btn{
+    display: block;
+    width: 100%;
+    text-align: center;
+
+    padding: 15px 20px;
+    margin-top: 20px;
+
+    background: rgb(224, 38, 35);
+    color: #fff;
+
+    border-radius: 12px;
+
+    font-weight: bold;
+    font-size: 16px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.add-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+
+.add-btn:active{
+    transform: translateY(0px);
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+.edit-area {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.edit-btn {
+    padding: 10px 16px;
+    background: #e50914;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500; /* boldやめるとホームと揃う */
+}
+
+.edit-btn:hover {
+    opacity: 0.8;
+}

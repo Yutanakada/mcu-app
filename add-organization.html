@@ -1,0 +1,106 @@
+<!DOCTYPE html>  <! htmlを書く宣言 >
+<html lang="ja">  <! 言語指定 >
+
+<head>
+    <meta charset="UTF-8">  <! 文字コード >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <! 表示の範囲 >
+
+    <title>MCU_addcharacter</title>  <! サイトのタイトル >
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reset.css">
+</head>
+
+<body>
+
+    <!-- ヘッダー帯 -->
+    <div class="midashi">
+        <p>Movie Connect Us</p>
+    </div>
+
+    <!-- ナビゲーション -->
+    <div class="header w_inner">
+        <ul>
+            <li><a href="works.html?category=Avengers" class="header-link">Avengers</a></li>
+            <li><a href="works.html?category=Individuals" class="header-link">Individuals</a></li>
+            <li><a href="works.html?category=Defenders" class="header-link">Defenders</a></li>
+            <li><a href="works.html?category=X-men" class="header-link">X-Men</a></li>
+            <li><a href="works.html?category=Others" class="header-link">Others</a></li>
+        </ul>
+    </div>
+
+    <!-- メインコンテンツ -->
+    <div class="container w_inner">
+
+        <!-- 新規追加エリア -->
+        <div class="container_block">
+
+            <h1>組織追加</h1>
+
+            <div class="character-form">
+
+                <input
+                type="text"
+                id="characterName"
+                placeholder="組織名">
+
+                <textarea
+                id="characterDescription"
+                placeholder="組織の説明を入力"></textarea>
+
+            </div>
+            
+            <h1>登場作品</h1>
+
+            <div class="header category-selector">
+                <ul>
+                    <li><a href="#" class="header-link category-tab active" data-category="Avengers">Avengers</a></li>
+                    <li><a href="#" class="header-link category-tab" data-category="Individuals">Individuals</a></li>
+                    <li><a href="#" class="header-link category-tab" data-category="Defenders">Defenders</a></li>
+                    <li><a href="#" class="header-link category-tab" data-category="X-Men">X-Men</a></li>
+                    <li><a href="#" class="header-link category-tab" data-category="Others">Others</a></li>
+                </ul>
+            </div>
+
+            <div id="workCheckboxArea" class="checkbox-area">
+            </div>
+
+            <h1>選択済み作品</h1>
+
+            <div id="selectedWorksContainer">
+
+                <div id="selectedWorks" class="works-grid"></div>
+
+            </div>
+
+            <button 
+            type="button"
+            id="addCharacterBtn"
+            class="add-btn">
+                組織を追加する
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ホームボタン -->
+    <div class="home-wrapper tohome">
+        <a href="home.html" class="home-btn">ホームへ戻る</a>
+    </div>
+
+    <!-- フッター -->
+    <div class="footer">
+        <div class="pp-link">
+            <a href=""></a>  <! 本来著作編保護方針等が入るところ >
+        </div>
+        <div class="copy">
+            2026 Movie Character Archive
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="add-organization.js"></script>
+
+</body>
+
+</html>

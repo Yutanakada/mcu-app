@@ -1,0 +1,77 @@
+<!DOCTYPE html>  <! htmlを書く宣言 >
+<html lang="ja">  <! 言語指定 >
+
+<head>
+    <meta charset="UTF-8">  <! 文字コード >
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  <! 表示の範囲 >
+
+    <title>MCU_charactors</title>  <! サイトのタイトル >
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="reset.css">
+</head>
+
+<body>
+
+    <div class="midashi">
+        <p>Movie Connect Us</p>
+    </div>
+
+    <div class="header w_inner">
+        <ul>
+            <li><a href="works.html?category=Avengers" class="header-link">Avengers</a></li>
+            <li><a href="works.html?category=Individuals" class="header-link">Individuals</a></li>
+            <li><a href="works.html?category=Defenders" class="header-link">Defenders</a></li>
+            <li><a href="works.html?category=X-men" class="header-link">X-Men</a></li>
+            <li><a href="works.html?category=Others" class="header-link">Others</a></li>
+        </ul>
+    </div>
+
+    <div class="container w_inner">
+
+        <div class="container_block">
+
+            <h1 id="workTitle"></h1>
+            <p id="workYear"></p>
+            <p id="workCategory"></p>
+            <p id="workSummary"></p>
+
+            <h2>キャラクター</h2>
+            <div id="characterGrid"></div>
+
+            <h2>組織</h2>
+            <div id="organizationGrid"></div>
+
+            <h2>場所</h2>
+            <div id="locationGrid"></div>
+
+            <div class="edit-area">
+                <button id="editBtn" class="edit-btn">
+                    編集する
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ホームボタン -->
+    <div class="home-wrapper tohome">
+        <a href="home.html" class="home-btn">ホームへ戻る</a>
+    </div>
+
+    <!-- フッター -->
+    <div class="footer">
+        <div class="pp-link">
+            <a href=""></a>  <! 本来著作編保護方針等が入るところ >
+        </div>
+        <div class="copy">
+            2026 Movie Character Archive
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="work-detail.js"></script>
+
+</body>
+
+</html>
